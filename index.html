@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect Continuous</title>
+    <style>
+        :root {
+            --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            --color-bg: #fafafa;
+            --color-surface: #fff;
+            --color-text: #2d3436;
+            --color-text-light: #6c757d;
+            --color-border: #dee2e6;
+            --color-primary: #007bff;
+            --color-success: #28a745;
+            --color-error: #dc3545;
+            --color-warning: #ffc107;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.2s ease;
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-bg: #121212;
+                --color-surface: #1e1e1e;
+                --color-text: #f8f9fa;
+                --color-text-light: #adb5bd;
+                --color-border: #343a40;
+                --color-primary: #6ea8fe;
+                --color-success: #2ecc71;
+                --color-error: #e74c3c;
+                --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+                --shadow-md: 0 4px 12px rgba(0,0,0,0.2);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: var(--spacing-md);
+            min-height: 100vh;
+            transition: background-color var(--transition);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary);
+        }
+
+        .progress {
+            width: 100%;
+            height: 6px;
+            background-color: var(--color-border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), #6ea8fe);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question {
+            font-size: clamp(1rem, 3.5vw, 1.25rem);
+            margin-bottom: var(--spacing-lg);
+            white-space: pre-line;
+            color: var(--color-text);
+        }
+
+        .input-group {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        input {
+            flex: 1;
+            padding: var(--spacing-md);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--color-surface);
+            color: var(--color-text);
+            transition: var(--transition);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        button {
+            padding: var(--spacing-md);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            background: var(--color-primary);
+            color: white;
+        }
+
+        button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .feedback {
+            padding: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.show {
+            opacity: 1;
+            height: auto;
+            margin-top: var(--spacing-md);
+        }
+
+        .feedback.success {
+            color: var(--color-success);
+            border-left: 4px solid var(--color-success);
+        }
+
+        .feedback.error {
+            color: var(--color-error);
+            border-left: 4px solid var(--color-error);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            margin-top: var(--spacing-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 123, 255, 0.05);
+        }
+
+        .btn-danger {
+            background: var(--color-error);
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        /* Результат */
+        .result-screen {
+            display: none;
+        }
+
+        .score {
+            font-size: 1.5rem;
+            text-align: center;
+            margin: var(--spacing-lg) 0;
+            font-weight: 700;
+        }
+
+        .mistakes-list {
+            list-style: none;
+            margin-top: var(--spacing-md);
+        }
+
+        .mistake-item {
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--color-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+        }
+
+        .mistake-question {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .mistake-user {
+            color: var(--color-error);
+            text-decoration: line-through;
+        }
+
+        .mistake-correct {
+            color: var(--color-success);
+            font-weight: 600;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+            }
+
+            .question {
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 900px;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            input {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Present Perfect Continuous</h1>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div id="gameArea">
+                <div class="question" id="questionText">Загрузка...</div>
+
+                <div class="input-group">
+                    <input type="text" id="answerInput" placeholder="Введите ваш ответ..." autocomplete="off">
+                    <button id="submitBtn">Проверить →</button>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="controls">
+                    <button class="btn-outline" id="resetBtn">Сбросить прогресс</button>
+                </div>
+            </div>
+
+            <div id="resultScreen" class="card result-screen">
+                <h2>Результаты</h2>
+                <div class="score" id="scoreDisplay">0 из 13</div>
+                <p id="summaryText">Спасибо за прохождение!</p>
+
+                <div id="mistakesSection" style="display: none;">
+                    <h3>Ошибки:</h3>
+                    <ul class="mistakes-list" id="mistakesList"></ul>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-outline" id="restartBtn">Начать заново</button>
+                    <button class="btn-outline" id="backBtn">Вернуться к тесту</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Задания из Test 19 (Present Perfect Continuous)
+        const QUESTIONS = [
+            { text: "— What are you doing?\n— I’m repairing my son’s bicycle. I (do) it for two hours.", answer: "have been doing" },
+            { text: "I’ll call for an ambulance. She (get) weaker and weaker since she had breakfast.", answer: "has been getting" },
+            { text: "Hurry up, John. I’m waiting for you. You (have a bath) for an hour.", answer: "have been having a bath" },
+            { text: "Who is that man standing on the corner? He (stand) there for the last half an hour.", answer: "has been standing" },
+            { text: "Where is Dad? I (wait) for him since 6 p.m. We are going to be late to the concert.", answer: "have been waiting" },
+            { text: "I can’t stand it any more. Those people (quarrel) since breakfast.", answer: "have been quarrelling" },
+            { text: "— Jim works as a sales manager.\n— Really?\n— He (sell) washing machines for three months.", answer: "has been selling" },
+            { text: "Dora is playing the piano. She (play) the piano since I came.", answer: "has been playing" },
+            { text: "Aren’t you going to tell me what (you / do) in my absence?", answer: "you have been doing" },
+            { text: "How long you (sit) here?", answer: "have you been sitting" },
+            { text: "Michael, I (try) to get you all day!", answer: "have been trying" },
+            { text: "I’ll go and wash my eyes. I don’t want my husband to see I (cry).", answer: "have been crying" },
+            { text: "The amount of crime (increase) for the last ten years and we can’t stop this process.", answer: "has been increasing" }
+        ];
+
+        // Состояние
+        let currentIdx = 0;
+        let score = 0;
+        let mistakes = [];
+        let gameEnded = false;
+
+        // DOM
+        const questionText = document.getElementById('questionText');
+        const answerInput = document.getElementById('answerInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const progressBar = document.getElementById('progressBar');
+        const feedbackEl = document.getElementById('feedback');
+        const gameArea = document.getElementById('gameArea');
+        const resultScreen = document.getElementById('resultScreen');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const summaryText = document.getElementById('summaryText');
+        const mistakesSection = document.getElementById('mistakesSection');
+        const mistakesList = document.getElementById('mistakesList');
+
+        // Инициализация
+        function init() {
+            currentIdx = 0;
+            score = 0;
+            mistakes = [];
+            gameEnded = false;
+            renderQuestion();
+            updateProgress();
+            gameArea.style.display = 'block';
+            resultScreen.style.display = 'none';
+            answerInput.focus();
+        }
+
+        function updateProgress() {
+            const percent = (currentIdx / QUESTIONS.length) * 100;
+            progressBar.style.width = `${percent}%`;
+        }
+
+        function renderQuestion() {
+            if (currentIdx >= QUESTIONS.length) {
+                endGame();
+                return;
+            }
+
+            const q = QUESTIONS[currentIdx];
+            questionText.textContent = q.text;
+            answerInput.value = '';
+            answerInput.focus();
+            feedbackEl.classList.remove('show');
+        }
+
+        function checkAnswer() {
+            const userAnswer = answerInput.value.trim().toLowerCase();
+            const correctAnswer = QUESTIONS[currentIdx].answer.toLowerCase();
+
+            if (!userAnswer) {
+                showFeedback('Пожалуйста, введите ответ.', 'error');
+                return;
+            }
+
+            if (userAnswer === correctAnswer) {
+                score++;
+                showFeedback('✅ Верно!', 'success');
+                setTimeout(() => {
+                    currentIdx++;
+                    renderQuestion();
+                    updateProgress();
+                }, 1000);
+            } else {
+                mistakes.push({
+                    question: QUESTIONS[currentIdx].text,
+                    user: userAnswer,
+                    correct: correctAnswer
+                });
+                showFeedback(`❌ Неверно. Правильный ответ: ${correctAnswer}`, 'error');
+                setTimeout(() => {
+                    currentIdx++;
+                    renderQuestion();
+                    updateProgress();
+                }, 2000);
+            }
+        }
+
+        function showFeedback(text, type) {
+            feedbackEl.textContent = text;
+            feedbackEl.className = `feedback ${type}`;
+            feedbackEl.classList.add('show');
+        }
+
+        function endGame() {
+            gameEnded = true;
+            gameArea.style.display = 'none';
+            resultScreen.style.display = 'block';
+
+            scoreDisplay.textContent = `${score} из ${QUESTIONS.length}`;
+
+            const pct = Math.round((score / QUESTIONS.length) * 100);
+            let msg = '';
+            if (pct === 100) msg = 'Идеально! Полное понимание Present Perfect Continuous.';
+            else if (pct >= 80) msg = 'Отлично! Небольшие неточности.';
+            else if (pct >= 60) msg = 'Хорошо. Повторите правила длительных времён.';
+            else msg = 'Тема требует повторения. Не сдавайтесь!';
+            summaryText.textContent = msg;
+
+            // Ошибки
+            if (mistakes.length > 0) {
+                mistakesSection.style.display = 'block';
+                mistakesList.innerHTML = '';
+                mistakes.forEach(m => {
+                    const li = document.createElement('li');
+                    li.className = 'mistake-item';
+                    li.innerHTML = `
+                        <div class="mistake-question">${m.question}</div>
+                        <div><span class="mistake-user">${m.user}</span> → <span class="mistake-correct">${m.correct}</span></div>
+                    `;
+                    mistakesList.appendChild(li);
+                });
+            } else {
+                mistakesSection.style.display = 'none';
+            }
+        }
+
+        // Обработчики
+        submitBtn.addEventListener('click', checkAnswer);
+        answerInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkAnswer();
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            if (confirm('Сбросить прогресс и начать заново?')) init();
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', init);
+        document.getElementById('backBtn').addEventListener('click', () => {
+            gameArea.style.display = 'block';
+            resultScreen.style.display = 'none';
+            renderQuestion();
+        });
+
+        // Запуск
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
